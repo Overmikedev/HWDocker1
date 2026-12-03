@@ -1,0 +1,12 @@
+services:
+  backend:
+    volumes:
+      - uploads:/app/uploads:ro
+      - metadata:/app/data:ro
+volumes:
+  uploads:
+    external: true
+    name: course-library-uploads
+  metadata:
+    external: true
+    name: course-library-metadata

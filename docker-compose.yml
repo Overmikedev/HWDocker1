@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./server
+    image: course-library-backend:local
+    restart: unless-stopped
+    volumes:
+      - uploads:/app/uploads
+      - metadata:/app/data
+    expose: ["3000"]
+  frontend:
+    build: .
+    image: course-library-frontend:local
+    restart: unless-stopped
+    ports: ["8080:80"]
+    depends_on: [backend]
+volumes:
+  uploads:
+    name: course-library-uploads
+  metadata:
+    name: course-library-metadata

@@ -1,0 +1,14 @@
+services:
+  frontend:
+    ports: ["8081:80"]
+  backend:
+    volumes:
+      - uploads-restored:/app/uploads
+      - metadata-restored:/app/data
+volumes:
+  uploads-restored:
+    external: true
+    name: course-library-uploads-restored
+  metadata-restored:
+    external: true
+    name: course-library-metadata-restored
